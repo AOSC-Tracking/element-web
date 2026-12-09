@@ -99,6 +99,7 @@ allowBuilds:
     workerd: true
     # Builds native bindings, which we do not need as they are handled by `electron-builder install-app-deps`
     pkcs11js: false
+    '@loongdotjs/electron-winstaller': true
 
 patchedDependencies:
     # Workaround for missing types export
@@ -181,6 +182,12 @@ overrides:
     # Hold some things back from ts7
     "@arcmantle/vite-plugin-import-css-sheet>typescript": "catalog:ts6"
 
+    lightningcss: npm:lightningcss-wasm
+    electron: 43.7.7
+    electron-builder: npm:@loongdotjs/electron-builder
+    app-builder-lib: npm:@loongdotjs/app-builder-lib
+    builder-util: npm:@loongdotjs/builder-util
+
 auditConfig:
     ignoreGhsas:
         # tar 7: fixed only in tar 8, a rewrite with a new API, which app-builder-lib & node-gyp (via @electron/rebuild)
@@ -225,3 +232,11 @@ minimumReleaseAgeExclude:
     - "@matrix-org/*"
     - "@vector-im/*"
     - "@element-hq/*"
+
+supportedArchitectures:
+  os:
+    - current
+    - wasip1-threads
+  cpu:
+    - current
+    - wasm32
